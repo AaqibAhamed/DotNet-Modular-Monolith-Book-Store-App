@@ -62,7 +62,7 @@ Accept: application/json
 Content-Type: application/json
 
 {
-  "email":"aaqibwer@dev.com",
+  "email":"aaqib001@dev.com",
   "password":"Pass@word1"
 }
 
@@ -74,13 +74,13 @@ Accept: application/json
 Content-Type: application/json
 
 {
-  "email":"aaqib2@dev.com",
+  "email":"aaqib001@dev.com",
   "password":"Pass@word1"
 }
 
 ### Cart
 
-@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTIwMzAzNjMsImlhdCI6MTc5MTk0Mzk2MywiRW1haWxBZGRyZXNzIjoiYWFxaWIyQGRldi5jb20iLCJuYmYiOjE3OTE5NDM5NjN9.58m6w19-pFngYrRW3HCD667K9_sqmOLP3pPIlcDohFM
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTI1NjIxMDQsImlhdCI6MTc5MjQ3NTcwNCwiRW1haWxBZGRyZXNzIjoiYWFxaWIwMDFAZGV2LmNvbSIsIm5iZiI6MTc5MjQ3NTcwNH0.1ds0rTTDh2kacj7B450F5cEDWcVk0v1fa8rf4xA4Aqk
 
 # Add item to cart
 POST {{RiverBooks_Web_HostAddress}}/cart

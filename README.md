@@ -138,7 +138,14 @@ dotnet ef database update \
 
 ```bash
 dotnet ef database update \
+  --context BookDbContext 
+
+dotnet ef database update \
   --context UsersDbContext 
+
+dotnet ef database update \
+  --context OrderProcessingDbContext 
+  
 
 ```
 
@@ -202,3 +209,54 @@ docker run --name=papercut -p 25:25 -p 37408:37408 jijiechen/papercut:latest -d
 
 New Recommended image
 docker run -d --name=papercut-new -p 8080:8080 -p 2525:2525 changemakerstudiosus/papercut-smtp:latest
+
+
+## Mongo DB image 
+docker run --name mongodb -d  -p 27017:27017 mongo  
+
+## Run SQL Server via docker locally
+
+docker run \
+  --platform linux/amd64 \
+  --name sqlserver2025 \
+  --hostname sqlserver2025 \
+  -e ACCEPT_EULA=Y \
+  -e MSSQL_SA_PASSWORD='WikiSQL123' \
+  -p 1433:1433 \
+  -v sqlserver2025_data:/var/opt/mssql \
+  --memory=3g \
+  --restart unless-stopped \
+  -d mcr.microsoft.com/mssql/server:2025-latest
+
+docker run -d \
+  --name sqlserver2025 \
+  --hostname sqlserver2025 \
+  -e ACCEPT_EULA=Y \
+  -e MSSQL_SA_PASSWORD='WikiSQL123' \
+  -p 1433:1433 \
+  -v sqlserver2025_data:/var/opt/mssql \
+  --restart unless-stopped \
+  mcr.microsoft.com/mssql/server:2025-latest
+
+
+docker run \
+  --platform linux/amd64 \
+  --name sqlserver2022 \
+  -e ACCEPT_EULA=Y \
+  -e MSSQL_SA_PASSWORD='WikiSQL123' \
+  -p 1433:1433 \
+  -v sqlserver2022_data:/var/opt/mssql \
+  --memory=3g \
+  --restart unless-stopped \
+  -d mcr.microsoft.com/mssql/server:2022-latest
+
+## SQL Server ConnectionStrings
+
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" \
+"Server=localhost,1433;Database=DevelopmentDb;User Id=devuser;Password=Another_Strong_Password123!;Encrypt=True;TrustServerCertificate=True;"
+
+
+DOTNET_ENVIRONMENT=Development ASPNETCORE_ENVIRONMENT=Development dotnet ef database update \
+  --project "../Books Module/RiverBooks.Books/RiverBooks.Books.csproj" \
+  --startup-project "../RiverBooks.Web/RiverBooks.Web.csproj" \
+  --context BookDbContext 
