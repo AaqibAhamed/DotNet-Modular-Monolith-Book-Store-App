@@ -19,14 +19,13 @@ public static class EmailSendingModuleServicesExtensions
     services.AddTransient<ISendEmail, MimeKitEmailSender>();
     services.AddTransient<IQueueEmailsInOutboxService, MongoDbQueueEmailOutboxService>();
     // services.AddTransient<IGetEmailsFromOutboxService, MongoDbGetEmailsFromOutboxService>();
-    // services.AddTransient<ISendEmailsFromOutboxService,
-    //   DefaultSendEmailsFromOutboxService>();
+    services.AddTransient<ISendEmailsFromOutboxService, DefaultSendEmailsFromOutboxService>();
 
     // if using MediatR in this module, add any assemblies that contain handlers to the list
     mediatRAssemblies.Add(typeof(EmailSendingModuleServicesExtensions).Assembly);
 
     // Add BackgroundWorker
-    //services.AddHostedService<EmailSendingBackgroundService>();
+    services.AddHostedService<EmailSendingBackgroundService>();
 
     logger.Information("{Module} module services registered", "Email Sending");
     return services;
