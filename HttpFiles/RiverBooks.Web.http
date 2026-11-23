@@ -16,7 +16,7 @@ Accept: application/json
 Content-Type: application/json
 
 {
-  "id": "e4fa19bf-6981-4e50-a542-7c9b26e9ec99",
+  "id": "e4fa19bf-6981-4e50-a542-7c9b26e9ec89",
   "title": "Boook from Test DB",
   "author": "S.A.AAQIB",
   "price": 99.99
@@ -62,7 +62,7 @@ Accept: application/json
 Content-Type: application/json
 
 {
-  "email":"aaqib091@dev.com",
+  "email":"aaqib5091@dev.com",
   "password":"Pass@word1"
 }
 
@@ -80,7 +80,7 @@ Content-Type: application/json
 
 ### Cart
 
-@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTQ5MjgzNzIsImlhdCI6MTc5NDg0MTk3MiwiRW1haWxBZGRyZXNzIjoiYWFxaWIwMDFAZGV2LmNvbSIsIm5iZiI6MTc5NDg0MTk3Mn0.WFXUH_oRJja_0O0oDz4_AFF2-AqjHZ7Wp-CGOIdidw0
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTU1MDAxMjIsImlhdCI6MTc5NTQxMzcyMiwiRW1haWxBZGRyZXNzIjoiYWFxaWIwMDFAZGV2LmNvbSIsIm5iZiI6MTc5NTQxMzcyMn0.S7kGp_STkHIOhUCv9IgkRJaY_FCzfOZLKjpHI7lcvQc
 
 # Add item to cart
 POST {{RiverBooks_Web_HostAddress}}/cart

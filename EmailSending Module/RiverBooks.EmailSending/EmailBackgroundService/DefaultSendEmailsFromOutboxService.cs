@@ -1,41 +1,45 @@
 ﻿using Ardalis.Result;
 using Microsoft.Extensions.Logging;
 using MongoDB.Driver;
-using RiverBooks.EmailSending.Integrations;
+using RiverBooks.EmailSending.EmailBackgroundService;
 
-namespace RiverBooks.EmailSending.EmailBackgroundService;
+namespace RiverBooks.EmailSending;
 
-// internal class MongoDbGetEmailsFromOutboxService : IGetEmailsFromOutboxService
-// {
-//   private readonly IMongoCollection<EmailOutboxEntity> _emailCollection;
+internal interface IGetEmailsFromOutboxService
+{
+  Task<Result<EmailOutboxEntity>> GetUnprocessedEmailEntity();
+}
 
-//   public MongoDbGetEmailsFromOutboxService(IMongoCollection<EmailOutboxEntity> emailCollection)
-//   {
-//     _emailCollection = emailCollection;
-//   }
+internal class MongoDbGetEmailsFromOutboxService : IGetEmailsFromOutboxService
+{
+  private readonly IMongoCollection<EmailOutboxEntity> _emailCollection;
 
-//   public async Task<Result<EmailOutboxEntity>> GetUnprocessedEmailEntity()
-//   {
-//     var filter = Builders<EmailOutboxEntity>.Filter.Eq(entity =>
-//             entity.DateTimeUtcProcessed, null);
-//     var unsentEmailEntity = await _emailCollection
-//                           .Find(filter)
-//                           .FirstOrDefaultAsync();
+  public MongoDbGetEmailsFromOutboxService(IMongoCollection<EmailOutboxEntity> emailCollection)
+  {
+    _emailCollection = emailCollection;
+  }
 
-//     if (unsentEmailEntity == null) return Result.NotFound();
+  public async Task<Result<EmailOutboxEntity>> GetUnprocessedEmailEntity()
+  {
+    var filter = Builders<EmailOutboxEntity>.Filter.Eq(entity => entity.DateTimeUtcProcessed, null);
 
-//     return unsentEmailEntity;
-//   }
-// }
+    var unsentEmailEntity = await _emailCollection.Find(filter).FirstOrDefaultAsync();
+
+    if (unsentEmailEntity == null) return Result.NotFound();
+
+    return unsentEmailEntity;
+  }
+
+}
 
 internal class DefaultSendEmailsFromOutboxService : ISendEmailsFromOutboxService
 {
-  private readonly IQueueEmailsInOutboxService _outboxService;
+  private readonly IGetEmailsFromOutboxService _outboxService;
   private readonly ISendEmail _emailSender;
   private readonly IMongoCollection<EmailOutboxEntity> _emailCollection;
   private readonly ILogger<DefaultSendEmailsFromOutboxService> _logger;
 
-  public DefaultSendEmailsFromOutboxService(IQueueEmailsInOutboxService outboxService,
+  public DefaultSendEmailsFromOutboxService(IGetEmailsFromOutboxService outboxService,
     ISendEmail emailSender,
     IMongoCollection<EmailOutboxEntity> emailCollection,
     ILogger<DefaultSendEmailsFromOutboxService> logger)
