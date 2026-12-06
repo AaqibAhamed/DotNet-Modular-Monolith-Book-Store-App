@@ -1,43 +1,30 @@
 @RiverBooks_Web_HostAddress = https://localhost:7094
 
+### Get All books
 GET {{RiverBooks_Web_HostAddress}}/books/
 Accept: application/json
 
-### Books
-
-@BookId =e4fa19bf-6981-4e50-a542-7c9b26e9ec31
+### get a Book
+@BookId =e4fa19bf-6981-4e50-a542-7c9b26e9ec69
 GET {{RiverBooks_Web_HostAddress}}/books/{{BookId}}
 Accept: application/json
 
-###
-
-POST {{RiverBooks_Web_HostAddress}}/books
-Accept: application/json
-Content-Type: application/json
-
-{
-  "id": "e4fa19bf-6981-4e50-a542-7c9b26e9ec89",
-  "title": "Boook from Test DB",
-  "author": "S.A.AAQIB",
-  "price": 99.99
-}
 
 ###
 # Test the location header
-GET {{RiverBooks_Web_HostAddress}}/books/b89f6cd7-4693-457b-9009-02205dbbfe45
+GET {{RiverBooks_Web_HostAddress}}/books/e4fa19bf-6981-4e50-a542-7c9b26e9ec69
 Accept: application/json
 
-###
-
+### post a book
 POST {{RiverBooks_Web_HostAddress}}/books
 Accept: application/json
 Content-Type: application/json
 
 {
-  "id": "b89f6cd8-4693-457b-9008-02205dbbfe47",
-  "title": "Modular Monoliths - Getting Started",
-  "author": "Aaqib Smith",
-  "price": 29.99
+  "id": "e4fa19bf-6981-4e50-a542-7c9b26e9ec69",
+  "title": "The Real Hero -Aaqib",
+  "author": "AAQIB WIKI",
+  "price": 299.99
 }
 
 ###
@@ -45,7 +32,7 @@ Content-Type: application/json
 DELETE {{RiverBooks_Web_HostAddress}}/books/b89f6cd7-4693-457b-9009-02205dbbfe47
 Accept: application/json
 
-###
+### pricehistory
 POST {{RiverBooks_Web_HostAddress}}/books/e4fa19bf-6981-4e50-a542-7c9b26e9ec31/pricehistory
 Accept: application/json
 Content-Type: application/json
@@ -80,7 +67,7 @@ Content-Type: application/json
 
 ### Cart
 
-@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTU1MDAxMjIsImlhdCI6MTc5NTQxMzcyMiwiRW1haWxBZGRyZXNzIjoiYWFxaWIwMDFAZGV2LmNvbSIsIm5iZiI6MTc5NTQxMzcyMn0.S7kGp_STkHIOhUCv9IgkRJaY_FCzfOZLKjpHI7lcvQc
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTY2MDU0MDEsImlhdCI6MTc5NjUxOTAwMSwiRW1haWxBZGRyZXNzIjoiYWFxaWIwMDFAZGV2LmNvbSIsIm5iZiI6MTc5NjUxOTAwMX0.Md3DC0JYfSKv5EyL9e79BCvOfKQzpaWJsJYs712AEns
 
 # Add item to cart
 POST {{RiverBooks_Web_HostAddress}}/cart
@@ -89,8 +76,8 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "bookId":"17c61e41-3953-42cd-8f88-d3f698869b35",
-  "quantity":2
+  "bookId":"e4fa19bf-6981-4e50-a542-7c9b26e9ec69",
+  "quantity":44
 }
 
 ###
@@ -163,5 +150,20 @@ Content-Type: application/json
 GET {{RiverBooks_Web_HostAddress}}/emails
 Accept: application/json
 Authorization: Bearer {{token}}
+
+###
+
+
+# TOP SALES 1 - REACH IN REPORTING
+
+GET {{RiverBooks_Web_HostAddress}}/topsales?month=12&year=2026
+Accept: application/json
+
+###
+
+# TOP SALES 2 - EVENT INGESTION CUSTOM DB
+
+GET {{RiverBooks_Web_HostAddress}}/topsales2?month=12&year=2026
+Accept: application/json
 
 ###

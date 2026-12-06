@@ -10,6 +10,9 @@
     <Project Path="OrderProcessing Module/OrderProcessing.Contracts/OrderProcessing.Contracts.csproj" />
     <Project Path="OrderProcessing Module/RiverBooks.OrderProcessing/RiverBooks.OrderProcessing.csproj" />
   </Folder>
+  <Folder Name="/Reporting Module/">
+    <Project Path="Reporting Module/RiverBooks.Reporting/RiverBooks.Reporting.csproj" />
+  </Folder>
   <Folder Name="/Users Module/">
     <Project Path="Users Module/RiverBooks.Users.Contracts/RiverBooks.Users.Contracts.csproj" />
     <Project Path="Users Module/RiverBooks.Users.Tests/RiverBooks.Users.Tests.csproj" />

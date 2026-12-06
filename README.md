@@ -260,3 +260,57 @@ DOTNET_ENVIRONMENT=Development ASPNETCORE_ENVIRONMENT=Development dotnet ef data
   --project "../Books Module/RiverBooks.Books/RiverBooks.Books.csproj" \
   --startup-project "../RiverBooks.Web/RiverBooks.Web.csproj" \
   --context BookDbContext 
+
+
+## SQL Queries 
+
+--SELECT name from sys.tables
+
+select top 1 * from Books.Books 
+
+select top 1 * from OrderProcessing.OrderItem  
+
+select top 1 * from OrderProcessing.Orders  
+
+
+-- top 1 sale of the month 11
+SELECT top 1  b.Id, b.Title, b.Author, SUM(oi.Quantity) as Units, SUM(oi.Quantity * oi.UnitPrice) as Sales
+from Books.Books b 
+ inner join OrderProcessing.OrderItem oi on b.Id = oi.BookId
+ inner JOIN OrderProcessing.Orders o on o.Id = oi.OrderId 
+where Month(o.DateCreated) = 11 AND Year(o.DateCreated) = 2026
+GROUP By b.Id, b.Title, b.Author
+Order By Sales DESC 
+
+
+--all  sales of the month 11
+SELECT b.Id, b.Title, b.Author, SUM(oi.Quantity) as Units, SUM(oi.Quantity * oi.UnitPrice) as Sales
+from Books.Books b 
+ inner join OrderProcessing.OrderItem oi on b.Id = oi.BookId
+ inner JOIN OrderProcessing.Orders o on o.Id = oi.OrderId 
+where Month(o.DateCreated) = 11 AND Year(o.DateCreated) = 2026
+GROUP By b.Id, b.Title, b.Author
+Order By Sales DESC 
+
+# Optimized SQL QUery
+
+SELECT
+    b.Id,
+    b.Title,
+    b.Author,
+    SUM(oi.Quantity) AS Units,
+    SUM(oi.Quantity * oi.UnitPrice) AS Sales
+FROM Books.Books b
+INNER JOIN OrderProcessing.OrderItem oi
+    ON b.Id = oi.BookId
+INNER JOIN OrderProcessing.Orders o
+    ON oi.OrderId = o.Id
+WHERE
+    o.DateCreated >= '2026-11-01'
+    AND o.DateCreated < '2026-12-01'
+GROUP BY
+    b.Id,
+    b.Title,
+    b.Author
+ORDER BY
+    Sales DESC;

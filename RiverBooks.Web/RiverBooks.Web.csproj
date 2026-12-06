@@ -22,6 +22,7 @@
     <ProjectReference Include="../Books Module/RiverBooks.Books/RiverBooks.Books.csproj" />
     <ProjectReference Include="../OrderProcessing Module/RiverBooks.OrderProcessing/RiverBooks.OrderProcessing.csproj" />
     <ProjectReference Include="../EmailSending Module/RiverBooks.EmailSending/RiverBooks.EmailSending.csproj" />
+    <ProjectReference Include="../Reporting Module/RiverBooks.Reporting/RiverBooks.Reporting.csproj" />
     <ProjectReference Include="../Users Module/RiverBooks.Users/RiverBooks.Users.csproj" />
   </ItemGroup>
 
