@@ -5,14 +5,14 @@ GET {{RiverBooks_Web_HostAddress}}/books/
 Accept: application/json
 
 ### get a Book
-@BookId =e4fa19bf-6981-4e50-a542-7c9b26e9ec69
+@BookId =d4fa19bf-6981-4e51-a544-7c9b26e9ec69
 GET {{RiverBooks_Web_HostAddress}}/books/{{BookId}}
 Accept: application/json
 
 
 ###
 # Test the location header
-GET {{RiverBooks_Web_HostAddress}}/books/e4fa19bf-6981-4e50-a542-7c9b26e9ec69
+GET {{RiverBooks_Web_HostAddress}}/books/e4fa19bf-6981-4e50-a542-7c9b26e9ec99
 Accept: application/json
 
 ### post a book
@@ -21,25 +21,24 @@ Accept: application/json
 Content-Type: application/json
 
 {
-  "id": "e4fa19bf-6981-4e50-a542-7c9b26e9ec69",
-  "title": "The Real Hero -Aaqib",
-  "author": "AAQIB WIKI",
-  "price": 299.99
+  "id": "d4fa19bf-6981-4e51-a544-7c9b26e9ec69",
+  "title": "The Real Hero -Aaqib Final Edition",
+  "author": "S AAQIB WIKI ",
+  "price": 499.99
 }
 
 ###
 
-DELETE {{RiverBooks_Web_HostAddress}}/books/b89f6cd7-4693-457b-9009-02205dbbfe47
+DELETE {{RiverBooks_Web_HostAddress}}/books/b89f6cd8-4693-457b-9008-02205dbbfe47
 Accept: application/json
 
 ### pricehistory
-POST {{RiverBooks_Web_HostAddress}}/books/e4fa19bf-6981-4e50-a542-7c9b26e9ec31/pricehistory
+POST {{RiverBooks_Web_HostAddress}}/books/d4fa19bf-6981-4e51-a544-7c9b26e9ec69/pricehistory
 Accept: application/json
 Content-Type: application/json
 
 {
-  "id": "e4fa19bf-6981-4e50-a542-7c9b26e9ec31",
-  "newPrice": 8.99
+  "newPrice": 108.99
 }
 
 ### Users
@@ -49,7 +48,7 @@ Accept: application/json
 Content-Type: application/json
 
 {
-  "email":"aaqib5091@dev.com",
+  "email":"aaqibw345@dev.com",
   "password":"Pass@word1"
 }
 
@@ -61,13 +60,13 @@ Accept: application/json
 Content-Type: application/json
 
 {
-  "email":"aaqib001@dev.com",
+  "email":"aaqibw345@dev.com",
   "password":"Pass@word1"
 }
 
 ### Cart
 
-@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTY2MDU0MDEsImlhdCI6MTc5NjUxOTAwMSwiRW1haWxBZGRyZXNzIjoiYWFxaWIwMDFAZGV2LmNvbSIsIm5iZiI6MTc5NjUxOTAwMX0.Md3DC0JYfSKv5EyL9e79BCvOfKQzpaWJsJYs712AEns
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTY3MjI1MTksImlhdCI6MTc5NjYzNjExOSwiRW1haWxBZGRyZXNzIjoiYWFxaWJ3MzQ1QGRldi5jb20iLCJuYmYiOjE3OTY2MzYxMTl9.NdfevLXTR8qx0DExpfjKnLJo9NP6nFROxpvuHfQZC2g
 
 # Add item to cart
 POST {{RiverBooks_Web_HostAddress}}/cart
@@ -77,7 +76,7 @@ Content-Type: application/json
 
 {
   "bookId":"e4fa19bf-6981-4e50-a542-7c9b26e9ec69",
-  "quantity":44
+  "quantity":443
 }
 
 ###
@@ -103,8 +102,8 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "shippingAddressId":"dba5422a-024e-4781-a45f-a58f831c7f50",
-  "billingAddressId":"dba5422a-024e-4781-a45f-a58f831c7f50"
+  "shippingAddressId":"6e92761f-178c-481f-8444-3fb138f9a1e5",
+  "billingAddressId":"6e92761f-178c-481f-8444-3fb138f9a1e5"
 }
 
 ###
@@ -124,11 +123,11 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "street1": "iasdsadasd hih Main St.",
-  "street2": "Number 72adadad2",
+  "street1": "iasdsadasd sdshih Main St.",
+  "street2": "Number 7xx2adadad2",
   "city":"xsfs",
   "state":"OH",
-  "postalCode":"12345-6789",
+  "postalCode":"12345a-6789",
   "country":"USA"
 }
 
