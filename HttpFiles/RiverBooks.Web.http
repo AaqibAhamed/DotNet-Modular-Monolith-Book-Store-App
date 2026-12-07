@@ -1,58 +1,44 @@
 @RiverBooks_Web_HostAddress = https://localhost:7094
 
+### Get All books
 GET {{RiverBooks_Web_HostAddress}}/books/
 Accept: application/json
 
-### Books
-
-@BookId =e4fa19bf-6981-4e50-a542-7c9b26e9ec31
+### get a Book
+@BookId =d4fa19bf-6981-4e51-a544-7c9b26e9ec69
 GET {{RiverBooks_Web_HostAddress}}/books/{{BookId}}
 Accept: application/json
 
-###
-
-POST {{RiverBooks_Web_HostAddress}}/books
-Accept: application/json
-Content-Type: application/json
-
-{
-  "id": "e4fa19bf-6981-4e50-a542-7c9b26e9ec99",
-  "title": "Boook from Test DB",
-  "author": "S.A.AAQIB",
-  "price": 99.99
-}
 
 ###
 # Test the location header
-GET {{RiverBooks_Web_HostAddress}}/books/b89f6cd7-4693-457b-9009-02205dbbfe45
+GET {{RiverBooks_Web_HostAddress}}/books/e4fa19bf-6981-4e50-a542-7c9b26e9ec99
 Accept: application/json
 
-###
-
+### post a book
 POST {{RiverBooks_Web_HostAddress}}/books
 Accept: application/json
 Content-Type: application/json
 
 {
-  "id": "b89f6cd8-4693-457b-9008-02205dbbfe47",
-  "title": "Modular Monoliths - Getting Started",
-  "author": "Aaqib Smith",
-  "price": 29.99
+  "id": "d4fa19bf-6981-4e51-a544-7c9b26e9ec69",
+  "title": "The Real Hero -Aaqib Final Edition",
+  "author": "S AAQIB WIKI ",
+  "price": 499.99
 }
 
 ###
 
-DELETE {{RiverBooks_Web_HostAddress}}/books/b89f6cd7-4693-457b-9009-02205dbbfe47
+DELETE {{RiverBooks_Web_HostAddress}}/books/b89f6cd8-4693-457b-9008-02205dbbfe47
 Accept: application/json
 
-###
-POST {{RiverBooks_Web_HostAddress}}/books/e4fa19bf-6981-4e50-a542-7c9b26e9ec31/pricehistory
+### pricehistory
+POST {{RiverBooks_Web_HostAddress}}/books/d4fa19bf-6981-4e51-a544-7c9b26e9ec69/pricehistory
 Accept: application/json
 Content-Type: application/json
 
 {
-  "id": "e4fa19bf-6981-4e50-a542-7c9b26e9ec31",
-  "newPrice": 8.99
+  "newPrice": 108.99
 }
 
 ### Users
@@ -62,7 +48,7 @@ Accept: application/json
 Content-Type: application/json
 
 {
-  "email":"aaqibwer@dev.com",
+  "email":"aaqibw345@dev.com",
   "password":"Pass@word1"
 }
 
@@ -74,13 +60,13 @@ Accept: application/json
 Content-Type: application/json
 
 {
-  "email":"aaqib2@dev.com",
+  "email":"aaqibw345@dev.com",
   "password":"Pass@word1"
 }
 
 ### Cart
 
-@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTIwMzAzNjMsImlhdCI6MTc5MTk0Mzk2MywiRW1haWxBZGRyZXNzIjoiYWFxaWIyQGRldi5jb20iLCJuYmYiOjE3OTE5NDM5NjN9.58m6w19-pFngYrRW3HCD667K9_sqmOLP3pPIlcDohFM
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTY3NTA4NzksImlhdCI6MTc5NjY2NDQ3OSwiRW1haWxBZGRyZXNzIjoiYWFxaWJ3MzQ1QGRldi5jb20iLCJuYmYiOjE3OTY2NjQ0Nzl9.6vyYfKPpw576kMnOh-Ro5DOCbKwQJ4Bg7pQTBKz50d0
 
 # Add item to cart
 POST {{RiverBooks_Web_HostAddress}}/cart
@@ -89,8 +75,8 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "bookId":"17c61e41-3953-42cd-8f88-d3f698869b35",
-  "quantity":4
+  "bookId":"e4fa19bf-6981-4e50-a542-7c9b26e9ec69",
+  "quantity":443
 }
 
 ###
@@ -116,8 +102,8 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "shippingAddressId":"dba5422a-024e-4781-a45f-a58f831c7f50",
-  "billingAddressId":"dba5422a-024e-4781-a45f-a58f831c7f50"
+  "shippingAddressId":"6e92761f-178c-481f-8444-3fb138f9a1e5",
+  "billingAddressId":"6e92761f-178c-481f-8444-3fb138f9a1e5"
 }
 
 ###
@@ -137,11 +123,11 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "street1": "iasdsadasd hih Main St.",
-  "street2": "Number 72adadad2",
+  "street1": "iasdsadasd sdshih Main St.",
+  "street2": "Number 7xx2adadad2",
   "city":"xsfs",
   "state":"OH",
-  "postalCode":"12345-6789",
+  "postalCode":"12345a-6789",
   "country":"USA"
 }
 
@@ -163,5 +149,20 @@ Content-Type: application/json
 GET {{RiverBooks_Web_HostAddress}}/emails
 Accept: application/json
 Authorization: Bearer {{token}}
+
+###
+
+
+# TOP SALES 1 - REACH IN REPORTING
+
+GET {{RiverBooks_Web_HostAddress}}/topsales?month=12&year=2026
+Accept: application/json
+
+###
+
+# TOP SALES 2 - EVENT INGESTION CUSTOM DB
+
+GET {{RiverBooks_Web_HostAddress}}/topsales2?month=12&year=2026
+Accept: application/json
 
 ###

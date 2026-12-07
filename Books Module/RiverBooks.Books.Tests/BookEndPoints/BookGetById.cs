@@ -16,8 +16,7 @@ public class BookGetById(Fixture fixture, ITestOutputHelper outputHelper) :
   {
     Guid id = Guid.Parse(validId);
     var request = new GetBookByIdRequest { Id = id };
-    var testResult = await
-      fixture.Client.GETAsync<GetBookByIdEndpoint, GetBookByIdRequest, BookDto>(request);
+    var testResult = await fixture.Client.GETAsync<GetBookByIdEndpoint, GetBookByIdRequest, BookDto>(request);
 
     testResult.Response.EnsureSuccessStatusCode();
     testResult.Result.Title.Should().Be(expectedTitle);
