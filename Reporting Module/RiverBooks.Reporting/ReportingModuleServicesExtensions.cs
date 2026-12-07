@@ -1,7 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
 using Serilog;
-using RiverBooks.Reporting.ReportEndpoints;
 using RiverBooks.Reporting.Integrations;
 
 namespace RiverBooks.Reporting;

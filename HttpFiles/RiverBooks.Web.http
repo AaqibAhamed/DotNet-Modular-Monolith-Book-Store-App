@@ -66,7 +66,7 @@ Content-Type: application/json
 
 ### Cart
 
-@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTY3MjI1MTksImlhdCI6MTc5NjYzNjExOSwiRW1haWxBZGRyZXNzIjoiYWFxaWJ3MzQ1QGRldi5jb20iLCJuYmYiOjE3OTY2MzYxMTl9.NdfevLXTR8qx0DExpfjKnLJo9NP6nFROxpvuHfQZC2g
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTY3NTA4NzksImlhdCI6MTc5NjY2NDQ3OSwiRW1haWxBZGRyZXNzIjoiYWFxaWJ3MzQ1QGRldi5jb20iLCJuYmYiOjE3OTY2NjQ0Nzl9.6vyYfKPpw576kMnOh-Ro5DOCbKwQJ4Bg7pQTBKz50d0
 
 # Add item to cart
 POST {{RiverBooks_Web_HostAddress}}/cart

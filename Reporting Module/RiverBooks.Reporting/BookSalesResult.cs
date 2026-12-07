@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace RiverBooks.Reporting.ReportEndpoints;
+namespace RiverBooks.Reporting;
 
 public record BookSalesResult(
 //[property: JsonPropertyName("id")] //To keep JSON contract with 'íd' instead 'BookId', annotate the positional record parameter

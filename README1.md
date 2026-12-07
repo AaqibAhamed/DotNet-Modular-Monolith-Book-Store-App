@@ -189,6 +189,14 @@ For Books migrations, use `Books Module/RiverBooks.Books/RiverBooks.Books.csproj
 
 ## Tests
 
+Create test Schemas DB
+```bash
+dotnet ef database update --project "Books Module/RiverBooks.Books/RiverBooks.Books.csproj" --startup-project "RiverBooks.Web/RiverBooks.Web.csproj" --context BookDbContext -- --environment Testing &&
+dotnet ef database update --project "Users Module/RiverBooks.Users/RiverBooks.Users.csproj" --startup-project "RiverBooks.Web/RiverBooks.Web.csproj" --context UsersDbContext -- --environment Testing &&
+dotnet ef database update --project "OrderProcessing Module/RiverBooks.OrderProcessing/RiverBooks.OrderProcessing.csproj" --startup-project "RiverBooks.Web/RiverBooks.Web.csproj" --context OrderProcessingDbContext -- --environment Testing
+reporting schema no need for test env
+```
+
 Run all test projects in the solution:
 
 ```bash

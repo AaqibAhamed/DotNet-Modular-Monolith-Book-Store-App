@@ -1,0 +1,205 @@
+2026-12-07 22:57:28.645 +05:30 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-12-07 22:57:29.152 +05:30 [INF] Registered 17 endpoints in 788 milliseconds.
+2026-12-07 22:57:29.264 +05:30 [INF] EmailSendingBackgroundService starting...
+2026-12-07 22:57:29.576 +05:30 [INF] Sleeping...
+2026-12-07 22:57:39.604 +05:30 [INF] Sleeping...
+2026-12-07 22:57:49.614 +05:30 [INF] Sleeping...
+2026-12-07 22:57:59.623 +05:30 [INF] Sleeping...
+2026-12-07 22:58:09.636 +05:30 [INF] Sleeping...
+2026-12-07 22:58:12.569 +05:30 [INF] Handling AddItemToCartCommand
+2026-12-07 22:58:12.571 +05:30 [INF] Property BookId : "e4fa19bf-6981-4e50-a542-7c9b26e9ec69"
+2026-12-07 22:58:12.571 +05:30 [INF] Property Quantity : 443
+2026-12-07 22:58:12.571 +05:30 [INF] Property EmailAddress : aaqibw345@dev.com
+2026-12-07 22:58:12.715 +05:30 [INF] Handling BookDetailsQuery
+2026-12-07 22:58:12.715 +05:30 [INF] Property BookId : "e4fa19bf-6981-4e50-a542-7c9b26e9ec69"
+2026-12-07 22:58:12.722 +05:30 [INF] Handled BookDetailsQuery with Ardalis.Result.Result`1[RiverBooks.Books.Contracts.BookDetailsResponse] in 5 ms
+2026-12-07 22:58:12.954 +05:30 [INF] Handled AddItemToCartCommand with Ardalis.Result.Result in 382 ms
+2026-12-07 22:58:15.749 +05:30 [INF] Handling ListCartItemsQuery
+2026-12-07 22:58:15.750 +05:30 [INF] Property EmailAddress : aaqibw345@dev.com
+2026-12-07 22:58:15.789 +05:30 [INF] Handled ListCartItemsQuery with Ardalis.Result.Result`1[System.Collections.Generic.List`1[RiverBooks.Users.CartEndpoints.CartItemDto]] in 39 ms
+2026-12-07 22:58:17.977 +05:30 [INF] Handling ListOrdersForUserQuery
+2026-12-07 22:58:17.978 +05:30 [INF] Property EmailAddress : aaqibw345@dev.com
+2026-12-07 22:58:18.118 +05:30 [INF] Handled ListOrdersForUserQuery with Ardalis.Result.Result`1[System.Collections.Generic.List`1[RiverBooks.OrderProcessing.Endpoints.OrderSummary]] in 140 ms
+2026-12-07 22:58:19.646 +05:30 [INF] Sleeping...
+2026-12-07 22:58:21.840 +05:30 [INF] Handling CheckoutCartCommand
+2026-12-07 22:58:21.841 +05:30 [INF] Property EmailAddress : aaqibw345@dev.com
+2026-12-07 22:58:21.841 +05:30 [INF] Property shippingAddressId : "6e92761f-178c-481f-8444-3fb138f9a1e5"
+2026-12-07 22:58:21.842 +05:30 [INF] Property billingAddressId : "6e92761f-178c-481f-8444-3fb138f9a1e5"
+2026-12-07 22:58:21.883 +05:30 [INF] Handling CreateOrderCommand
+2026-12-07 22:58:21.883 +05:30 [INF] Property UserId : "bd0a762d-6c91-40cc-bf03-1c298aeca14f"
+2026-12-07 22:58:21.884 +05:30 [INF] Property ShippingAddressId : "6e92761f-178c-481f-8444-3fb138f9a1e5"
+2026-12-07 22:58:21.884 +05:30 [INF] Property BillingAddressId : "6e92761f-178c-481f-8444-3fb138f9a1e5"
+2026-12-07 22:58:21.885 +05:30 [INF] Property OrderItems : [{"BookId":"e4fa19bf-6981-4e50-a542-7c9b26e9ec69","Quantity":443,"UnitPrice":299.990000,"Description":"The Real Hero -Aaqib by AAQIB WIKI","$type":"OrderItemDetails"}]
+2026-12-07 22:58:21.946 +05:30 [INF] Address "6e92761f-178c-481f-8444-3fb138f9a1e5" returned from REDIS
+2026-12-07 22:58:21.947 +05:30 [INF] Address "6e92761f-178c-481f-8444-3fb138f9a1e5" returned from REDIS
+2026-12-07 22:58:22.068 +05:30 [INF] Handling order created event to populate reporting database...
+2026-12-07 22:58:22.068 +05:30 [INF] Handling BookDetailsQuery
+2026-12-07 22:58:22.068 +05:30 [INF] Property BookId : "e4fa19bf-6981-4e50-a542-7c9b26e9ec69"
+2026-12-07 22:58:22.071 +05:30 [INF] Handled BookDetailsQuery with Ardalis.Result.Result`1[RiverBooks.Books.Contracts.BookDetailsResponse] in 2 ms
+2026-12-07 22:58:22.072 +05:30 [INF] Handling CheckoutCartCommand
+2026-12-07 22:58:22.072 +05:30 [INF] Property EmailAddress : aaqibw345@dev.com
+2026-12-07 22:58:22.073 +05:30 [INF] Property shippingAddressId : "6e92761f-178c-481f-8444-3fb138f9a1e5"
+2026-12-07 22:58:22.073 +05:30 [INF] Property billingAddressId : "6e92761f-178c-481f-8444-3fb138f9a1e5"
+2026-12-07 22:58:22.075 +05:30 [INF] Executing query: 
+      IF NOT EXISTS (SELECT * FROM sys.schemas WHERE name = 'Reporting')
+      BEGIN
+          EXEC('CREATE SCHEMA Reporting')
+      END
+
+      IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'MonthlyBookSales' AND type = 'U')
+      BEGIN
+          CREATE TABLE Reporting.MonthlyBookSales
+          (
+              BookId uniqueidentifier,
+              Title NVARCHAR(255),
+              Author NVARCHAR(255),
+              Year INT,
+              Month INT,
+              UnitsSold INT,
+              TotalSales DECIMAL(18, 2),
+              PRIMARY KEY (BookId, Year, Month)
+          );
+      END
+2026-12-07 22:58:22.076 +05:30 [INF] Handling CreateOrderCommand
+2026-12-07 22:58:22.076 +05:30 [INF] Property UserId : "bd0a762d-6c91-40cc-bf03-1c298aeca14f"
+2026-12-07 22:58:22.076 +05:30 [INF] Property ShippingAddressId : "6e92761f-178c-481f-8444-3fb138f9a1e5"
+2026-12-07 22:58:22.077 +05:30 [INF] Property BillingAddressId : "6e92761f-178c-481f-8444-3fb138f9a1e5"
+2026-12-07 22:58:22.077 +05:30 [INF] Property OrderItems : [{"BookId":"e4fa19bf-6981-4e50-a542-7c9b26e9ec69","Quantity":443,"UnitPrice":299.990000,"Description":"The Real Hero -Aaqib by AAQIB WIKI","$type":"OrderItemDetails"}]
+2026-12-07 22:58:22.087 +05:30 [INF] Address "6e92761f-178c-481f-8444-3fb138f9a1e5" returned from REDIS
+2026-12-07 22:58:22.087 +05:30 [INF] Address "6e92761f-178c-481f-8444-3fb138f9a1e5" returned from REDIS
+2026-12-07 22:58:22.098 +05:30 [INF] Handling order created event to populate reporting database...
+2026-12-07 22:58:22.099 +05:30 [INF] Handling BookDetailsQuery
+2026-12-07 22:58:22.099 +05:30 [INF] Property BookId : "e4fa19bf-6981-4e50-a542-7c9b26e9ec69"
+2026-12-07 22:58:22.102 +05:30 [INF] Handled BookDetailsQuery with Ardalis.Result.Result`1[RiverBooks.Books.Contracts.BookDetailsResponse] in 3 ms
+2026-12-07 22:58:22.103 +05:30 [INF] Executing query: 
+      IF NOT EXISTS (SELECT * FROM sys.schemas WHERE name = 'Reporting')
+      BEGIN
+          EXEC('CREATE SCHEMA Reporting')
+      END
+
+      IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'MonthlyBookSales' AND type = 'U')
+      BEGIN
+          CREATE TABLE Reporting.MonthlyBookSales
+          (
+              BookId uniqueidentifier,
+              Title NVARCHAR(255),
+              Author NVARCHAR(255),
+              Year INT,
+              Month INT,
+              UnitsSold INT,
+              TotalSales DECIMAL(18, 2),
+              PRIMARY KEY (BookId, Year, Month)
+          );
+      END
+2026-12-07 22:58:22.299 +05:30 [INF] Executing query: 
+    IF EXISTS (SELECT 1 FROM Reporting.MonthlyBookSales WHERE BookId = @BookId AND Year = @Year AND Month = @Month)
+    BEGIN
+        -- Update existing record
+        UPDATE Reporting.MonthlyBookSales
+        SET UnitsSold = UnitsSold + @UnitsSold, TotalSales = TotalSales + @TotalSales
+        WHERE BookId = @BookId AND Year = @Year AND Month = @Month
+    END
+    ELSE
+    BEGIN
+        -- Insert new record
+        INSERT INTO Reporting.MonthlyBookSales (BookId, Title, Author, Year, Month, UnitsSold, TotalSales)
+        VALUES (@BookId, @Title, @Author, @Year, @Month, @UnitsSold, @TotalSales)
+    END
+2026-12-07 22:58:22.301 +05:30 [INF] Executing query: 
+    IF EXISTS (SELECT 1 FROM Reporting.MonthlyBookSales WHERE BookId = @BookId AND Year = @Year AND Month = @Month)
+    BEGIN
+        -- Update existing record
+        UPDATE Reporting.MonthlyBookSales
+        SET UnitsSold = UnitsSold + @UnitsSold, TotalSales = TotalSales + @TotalSales
+        WHERE BookId = @BookId AND Year = @Year AND Month = @Month
+    END
+    ELSE
+    BEGIN
+        -- Insert new record
+        INSERT INTO Reporting.MonthlyBookSales (BookId, Title, Author, Year, Month, UnitsSold, TotalSales)
+        VALUES (@BookId, @Title, @Author, @Year, @Month, @UnitsSold, @TotalSales)
+    END
+2026-12-07 22:58:22.467 +05:30 [INF] Handling UserDetailsByIdQuery
+2026-12-07 22:58:22.467 +05:30 [INF] Property UserId : "bd0a762d-6c91-40cc-bf03-1c298aeca14f"
+2026-12-07 22:58:22.468 +05:30 [INF] Handling GetUserByIdQuery
+2026-12-07 22:58:22.468 +05:30 [INF] Property UserId : "bd0a762d-6c91-40cc-bf03-1c298aeca14f"
+2026-12-07 22:58:22.487 +05:30 [INF] Handling UserDetailsByIdQuery
+2026-12-07 22:58:22.487 +05:30 [INF] Property UserId : "bd0a762d-6c91-40cc-bf03-1c298aeca14f"
+2026-12-07 22:58:22.488 +05:30 [INF] Handling GetUserByIdQuery
+2026-12-07 22:58:22.488 +05:30 [INF] Property UserId : "bd0a762d-6c91-40cc-bf03-1c298aeca14f"
+2026-12-07 22:58:22.509 +05:30 [INF] Handled GetUserByIdQuery with Ardalis.Result.Result`1[RiverBooks.Users.UseCases.User.GetById.UserDTO] in 41 ms
+2026-12-07 22:58:22.510 +05:30 [INF] Handled UserDetailsByIdQuery with Ardalis.Result.Result`1[RiverBooks.Users.Contracts.UserDetails] in 42 ms
+2026-12-07 22:58:22.510 +05:30 [INF] Handling SendEmailCommand
+2026-12-07 22:58:22.510 +05:30 [INF] Property To : aaqibw345@dev.com
+2026-12-07 22:58:22.510 +05:30 [INF] Property From : noreply@test.com
+2026-12-07 22:58:22.510 +05:30 [INF] Property Subject : Your RiverBooks Purchase
+2026-12-07 22:58:22.510 +05:30 [INF] Property Body : You bought 1 items.
+2026-12-07 22:58:22.521 +05:30 [INF] Handled GetUserByIdQuery with Ardalis.Result.Result`1[RiverBooks.Users.UseCases.User.GetById.UserDTO] in 33 ms
+2026-12-07 22:58:22.521 +05:30 [INF] Handled UserDetailsByIdQuery with Ardalis.Result.Result`1[RiverBooks.Users.Contracts.UserDetails] in 33 ms
+2026-12-07 22:58:22.521 +05:30 [INF] Handling SendEmailCommand
+2026-12-07 22:58:22.522 +05:30 [INF] Property To : aaqibw345@dev.com
+2026-12-07 22:58:22.522 +05:30 [INF] Property From : noreply@test.com
+2026-12-07 22:58:22.522 +05:30 [INF] Property Subject : Your RiverBooks Purchase
+2026-12-07 22:58:22.522 +05:30 [INF] Property Body : You bought 1 items.
+2026-12-07 22:58:22.611 +05:30 [INF] Handled SendEmailCommand with Ardalis.Result.Result`1[System.Guid] in 89 ms
+2026-12-07 22:58:22.611 +05:30 [INF] Handled SendEmailCommand with Ardalis.Result.Result`1[System.Guid] in 100 ms
+2026-12-07 22:58:22.611 +05:30 [INF] New Order Created! "0c465cf3-b9c6-4336-9d19-0f518cf4a249"
+2026-12-07 22:58:22.611 +05:30 [INF] New Order Created! "e98d477e-514e-4ca4-b100-f799ec490536"
+2026-12-07 22:58:22.611 +05:30 [INF] Handled CreateOrderCommand with Ardalis.Result.Result`1[OrderProcessing.Contracts.OrderDetailsResponse] in 533 ms
+2026-12-07 22:58:22.611 +05:30 [INF] Handled CreateOrderCommand with Ardalis.Result.Result`1[OrderProcessing.Contracts.OrderDetailsResponse] in 725 ms
+2026-12-07 22:58:22.732 +05:30 [INF] Handled CheckoutCartCommand with Ardalis.Result.Result`1[System.Guid] in 890 ms
+2026-12-07 22:58:22.740 +05:30 [INF] Handled CheckoutCartCommand with Ardalis.Result.Result`1[System.Guid] in 667 ms
+2026-12-07 22:58:25.658 +05:30 [INF] Handling ListAddressesQuery
+2026-12-07 22:58:25.659 +05:30 [INF] Property EmailAddress : aaqibw345@dev.com
+2026-12-07 22:58:25.726 +05:30 [INF] Handled ListAddressesQuery with Ardalis.Result.Result`1[System.Collections.Generic.List`1[RiverBooks.Users.UserEndpoints.UserAddressDto]] in 67 ms
+2026-12-07 22:58:29.682 +05:30 [INF] Attempting to send email to aaqibw345@dev.com from noreply@test.com with subject Your RiverBooks Purchase...
+2026-12-07 22:58:30.375 +05:30 [INF] Email sent!
+2026-12-07 22:58:30.414 +05:30 [INF] Processed 1 email records.
+2026-12-07 22:58:30.414 +05:30 [INF] Sleeping...
+2026-12-07 22:58:40.421 +05:30 [INF] Attempting to send email to aaqibw345@dev.com from noreply@test.com with subject Your RiverBooks Purchase...
+2026-12-07 22:58:40.516 +05:30 [INF] Email sent!
+2026-12-07 22:58:40.522 +05:30 [INF] Processed 1 email records.
+2026-12-07 22:58:40.522 +05:30 [INF] Sleeping...
+2026-12-07 22:58:45.861 +05:30 [INF] Executing query: 
+      select b.Id as BookId, b.Title, b.Author, sum(oi.Quantity) as Units, 
+      cast(sum(oi.UnitPrice * oi.Quantity) as decimal(18, 2)) as Sales
+      from Books.Books b 
+        inner join OrderProcessing.OrderItem oi on b.Id = oi.BookId
+        inner join OrderProcessing.Orders o on oi.OrderId = o.Id 
+      where MONTH(o.DateCreated) = @month and YEAR(o.DateCreated) = @year
+      group by b.Id, b.Title, b.Author
+      ORDER BY Sales DESC
+2026-12-07 22:58:47.699 +05:30 [INF] Executing query: 
+        select BookId, Title, Author, UnitsSold as Units, TotalSales as Sales
+        from Reporting.MonthlyBookSales
+        where Month = @month and Year = @year
+        ORDER BY TotalSales DESC
+2026-12-07 22:58:49.004 +05:30 [INF] Executing query: 
+        select BookId, Title, Author, UnitsSold as Units, TotalSales as Sales
+        from Reporting.MonthlyBookSales
+        where Month = @month and Year = @year
+        ORDER BY TotalSales DESC
+2026-12-07 22:58:50.528 +05:30 [INF] Sleeping...
+2026-12-07 22:58:50.795 +05:30 [INF] Executing query: 
+      select b.Id as BookId, b.Title, b.Author, sum(oi.Quantity) as Units, 
+      cast(sum(oi.UnitPrice * oi.Quantity) as decimal(18, 2)) as Sales
+      from Books.Books b 
+        inner join OrderProcessing.OrderItem oi on b.Id = oi.BookId
+        inner join OrderProcessing.Orders o on oi.OrderId = o.Id 
+      where MONTH(o.DateCreated) = @month and YEAR(o.DateCreated) = @year
+      group by b.Id, b.Title, b.Author
+      ORDER BY Sales DESC
+2026-12-07 22:59:00.534 +05:30 [INF] Sleeping...
+2026-12-07 22:59:10.547 +05:30 [INF] Sleeping...
+2026-12-07 22:59:20.566 +05:30 [INF] Sleeping...
+2026-12-07 22:59:30.579 +05:30 [INF] Sleeping...
+2026-12-07 22:59:40.587 +05:30 [INF] Sleeping...
+2026-12-07 22:59:50.668 +05:30 [INF] Sleeping...
+2026-12-07 23:00:00.678 +05:30 [INF] Sleeping...
+2026-12-07 23:00:10.688 +05:30 [INF] Sleeping...
+2026-12-07 23:00:20.697 +05:30 [INF] Sleeping...
+2026-12-07 23:00:30.706 +05:30 [INF] Sleeping...
+2026-12-07 23:00:40.717 +05:30 [INF] Sleeping...
+2026-12-07 23:00:50.725 +05:30 [INF] Sleeping...
+2026-12-07 23:01:00.741 +05:30 [INF] Sleeping...
+2026-12-07 23:01:10.753 +05:30 [INF] Sleeping...

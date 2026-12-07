@@ -4,7 +4,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using System.Globalization;
 
-namespace RiverBooks.Reporting.ReportEndpoints;
+namespace RiverBooks.Reporting;
 
 internal class TopSellingBooksReportService : ITopSellingBooksReportService
 {

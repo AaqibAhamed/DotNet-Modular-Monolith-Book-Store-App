@@ -2,21 +2,6 @@
 
 namespace RiverBooks.Reporting.ReportEndpoints;
 
-internal class TopSalesByMonthRequest
-{
-  [Microsoft.AspNetCore.Mvc.FromQuery]
-  public int Month { get; set; }
-
-  [Microsoft.AspNetCore.Mvc.FromQuery]
-  public int Year { get; set; }
-}
-
-public class TopSalesByMonthResponse
-{
-  public TopBooksByMonthReport Report { get; set; } = default!;
-
-}
-
 internal class TopSalesByMonth : Endpoint<TopSalesByMonthRequest, TopSalesByMonthResponse>
 {
   private readonly ITopSellingBooksReportService _reportService;
